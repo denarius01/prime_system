@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "2b4050b6-23ee-4c08-b0fd-177e09355a20",
+  "prevIds": [
+    "fe284afb-f5c3-4d3f-af78-8bbafa7a35e9"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "statement_of_account",
+        "patient_id"
+      ],
+      "writes": [
+        "s|colprop|public.statement_of_account.patient_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.statement_of_account",
+        "n|sch|public",
+        "n|col|public.statement_of_account.patient_id"
+      ],
+      "sqlHash": "07531c33e2319197"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"statement_of_account\",\"patient_id\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

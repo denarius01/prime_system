@@ -1,0 +1,1 @@
+ALTER TABLE "statement_of_account" ALTER COLUMN "patient_id" DROP NOT NULL;

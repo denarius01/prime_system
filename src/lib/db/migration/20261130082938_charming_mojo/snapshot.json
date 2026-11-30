@@ -1,0 +1,1612 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fe284afb-f5c3-4d3f-af78-8bbafa7a35e9",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "access_role"
+      ],
+      "writes": [
+        "s|enum|public.access_role",
+        "n|enum|public.access_role",
+        "e|enum|public.access_role",
+        "n|type|public.access_role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "biological_sex"
+      ],
+      "writes": [
+        "s|enum|public.biological_sex",
+        "n|enum|public.biological_sex",
+        "e|enum|public.biological_sex",
+        "n|type|public.biological_sex"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "soa_status"
+      ],
+      "writes": [
+        "s|enum|public.soa_status",
+        "n|enum|public.soa_status",
+        "e|enum|public.soa_status",
+        "n|type|public.soa_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "verified_by_higher_authority"
+      ],
+      "writes": [
+        "s|enum|public.verified_by_higher_authority",
+        "n|enum|public.verified_by_higher_authority",
+        "e|enum|public.verified_by_higher_authority",
+        "n|type|public.verified_by_higher_authority"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "medical_result_form"
+      ],
+      "writes": [
+        "s|tbl|public.medical_result_form",
+        "n|tbl|public.medical_result_form",
+        "e|tbl|public.medical_result_form",
+        "n|rel|public.medical_result_form",
+        "n|type|public.medical_result_form",
+        "n|rel|public.medical_result_form_pkey",
+        "n|rel|public.unique_soa_template"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.verified_by_higher_authority"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "medical_result_form_template"
+      ],
+      "writes": [
+        "s|tbl|public.medical_result_form_template",
+        "n|tbl|public.medical_result_form_template",
+        "e|tbl|public.medical_result_form_template",
+        "n|rel|public.medical_result_form_template",
+        "n|type|public.medical_result_form_template",
+        "n|rel|public.medical_result_form_template_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "patient"
+      ],
+      "writes": [
+        "s|tbl|public.patient",
+        "n|tbl|public.patient",
+        "e|tbl|public.patient",
+        "n|rel|public.patient",
+        "n|type|public.patient",
+        "n|rel|public.patient_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.biological_sex"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "patient_test"
+      ],
+      "writes": [
+        "s|tbl|public.patient_test",
+        "n|tbl|public.patient_test",
+        "e|tbl|public.patient_test",
+        "n|rel|public.patient_test",
+        "n|type|public.patient_test",
+        "n|rel|public.patient_test_pkey",
+        "n|rel|public.unique_soa_test"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "person"
+      ],
+      "writes": [
+        "s|tbl|public.person",
+        "n|tbl|public.person",
+        "e|tbl|public.person",
+        "n|rel|public.person",
+        "n|type|public.person",
+        "n|rel|public.person_pkey",
+        "n|rel|public.person_email_address_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.access_role"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "statement_of_account"
+      ],
+      "writes": [
+        "s|tbl|public.statement_of_account",
+        "n|tbl|public.statement_of_account",
+        "e|tbl|public.statement_of_account",
+        "n|rel|public.statement_of_account",
+        "n|type|public.statement_of_account",
+        "n|rel|public.statement_of_account_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.soa_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "test"
+      ],
+      "writes": [
+        "s|tbl|public.test",
+        "n|tbl|public.test",
+        "e|tbl|public.test",
+        "n|rel|public.test",
+        "n|type|public.test",
+        "n|rel|public.test_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "patient",
+        "idx_patient_name"
+      ],
+      "writes": [
+        "s|idx|public.idx_patient_name",
+        "n|idx|public.idx_patient_name",
+        "e|idx|public.idx_patient_name",
+        "n|rel|public.idx_patient_name"
+      ],
+      "reads": [
+        "n|tbl|public.patient",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "statement_of_account",
+        "idx_dos_category"
+      ],
+      "writes": [
+        "s|idx|public.idx_dos_category",
+        "n|idx|public.idx_dos_category",
+        "e|idx|public.idx_dos_category",
+        "n|rel|public.idx_dos_category"
+      ],
+      "reads": [
+        "n|tbl|public.statement_of_account",
+        "n|sch|public",
+        "n|col|public.statement_of_account.date_of_soa",
+        "n|col|public.statement_of_account.category"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "medical_result_form"
+      ],
+      "writes": [
+        "s|fk|public.medical_result_form.fk_soa",
+        "n|fk|public.medical_result_form.fk_soa",
+        "e|fk|public.medical_result_form.fk_soa",
+        "n|con|public.medical_result_form.fk_soa"
+      ],
+      "reads": [
+        "n|tbl|public.medical_result_form",
+        "n|sch|public",
+        "n|tbl|public.statement_of_account",
+        "n|sch|public",
+        "n|col|public.medical_result_form.soa_id",
+        "n|col|public.statement_of_account.id",
+        "e|uniqueness|public.statement_of_account.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "medical_result_form"
+      ],
+      "writes": [
+        "s|fk|public.medical_result_form.fk_template",
+        "n|fk|public.medical_result_form.fk_template",
+        "e|fk|public.medical_result_form.fk_template",
+        "n|con|public.medical_result_form.fk_template"
+      ],
+      "reads": [
+        "n|tbl|public.medical_result_form",
+        "n|sch|public",
+        "n|tbl|public.medical_result_form_template",
+        "n|sch|public",
+        "n|col|public.medical_result_form.template_id",
+        "n|col|public.medical_result_form_template.id",
+        "e|uniqueness|public.medical_result_form_template.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "medical_result_form"
+      ],
+      "writes": [
+        "s|fk|public.medical_result_form.fk_performed_by_person",
+        "n|fk|public.medical_result_form.fk_performed_by_person",
+        "e|fk|public.medical_result_form.fk_performed_by_person",
+        "n|con|public.medical_result_form.fk_performed_by_person"
+      ],
+      "reads": [
+        "n|tbl|public.medical_result_form",
+        "n|sch|public",
+        "n|tbl|public.person",
+        "n|sch|public",
+        "n|col|public.medical_result_form.performed_by_id",
+        "n|col|public.person.id",
+        "e|uniqueness|public.person.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "medical_result_form"
+      ],
+      "writes": [
+        "s|fk|public.medical_result_form.fk_validated_by_person",
+        "n|fk|public.medical_result_form.fk_validated_by_person",
+        "e|fk|public.medical_result_form.fk_validated_by_person",
+        "n|con|public.medical_result_form.fk_validated_by_person"
+      ],
+      "reads": [
+        "n|tbl|public.medical_result_form",
+        "n|sch|public",
+        "n|tbl|public.person",
+        "n|sch|public",
+        "n|col|public.medical_result_form.validated_by_id",
+        "n|col|public.person.id",
+        "e|uniqueness|public.person.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "medical_result_form"
+      ],
+      "writes": [
+        "s|fk|public.medical_result_form.fk_updated_by_person",
+        "n|fk|public.medical_result_form.fk_updated_by_person",
+        "e|fk|public.medical_result_form.fk_updated_by_person",
+        "n|con|public.medical_result_form.fk_updated_by_person"
+      ],
+      "reads": [
+        "n|tbl|public.medical_result_form",
+        "n|sch|public",
+        "n|tbl|public.person",
+        "n|sch|public",
+        "n|col|public.medical_result_form.updated_by_id",
+        "n|col|public.person.id",
+        "e|uniqueness|public.person.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "patient_test"
+      ],
+      "writes": [
+        "s|fk|public.patient_test.fk_soa",
+        "n|fk|public.patient_test.fk_soa",
+        "e|fk|public.patient_test.fk_soa",
+        "n|con|public.patient_test.fk_soa"
+      ],
+      "reads": [
+        "n|tbl|public.patient_test",
+        "n|sch|public",
+        "n|tbl|public.statement_of_account",
+        "n|sch|public",
+        "n|col|public.patient_test.soa_id",
+        "n|col|public.statement_of_account.id",
+        "e|uniqueness|public.statement_of_account.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "patient_test"
+      ],
+      "writes": [
+        "s|fk|public.patient_test.fk_test",
+        "n|fk|public.patient_test.fk_test",
+        "e|fk|public.patient_test.fk_test",
+        "n|con|public.patient_test.fk_test"
+      ],
+      "reads": [
+        "n|tbl|public.patient_test",
+        "n|sch|public",
+        "n|tbl|public.test",
+        "n|sch|public",
+        "n|col|public.patient_test.test_id",
+        "n|col|public.test.id",
+        "e|uniqueness|public.test.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "statement_of_account"
+      ],
+      "writes": [
+        "s|fk|public.statement_of_account.fk_patient",
+        "n|fk|public.statement_of_account.fk_patient",
+        "e|fk|public.statement_of_account.fk_patient",
+        "n|con|public.statement_of_account.fk_patient"
+      ],
+      "reads": [
+        "n|tbl|public.statement_of_account",
+        "n|sch|public",
+        "n|tbl|public.patient",
+        "n|sch|public",
+        "n|col|public.statement_of_account.patient_id",
+        "n|col|public.patient.id",
+        "e|uniqueness|public.patient.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "test"
+      ],
+      "writes": [
+        "s|fk|public.test.fk_medical_template",
+        "n|fk|public.test.fk_medical_template",
+        "e|fk|public.test.fk_medical_template",
+        "n|con|public.test.fk_medical_template"
+      ],
+      "reads": [
+        "n|tbl|public.test",
+        "n|sch|public",
+        "n|tbl|public.medical_result_form_template",
+        "n|sch|public",
+        "n|col|public.test.medical_result_form_template_id",
+        "n|col|public.medical_result_form_template.id",
+        "e|uniqueness|public.medical_result_form_template.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "medical_result_form",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "medical_result_form_template",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "patient",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "patient_test",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "person",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "statement_of_account",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "test",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "access_role",
+      "values": [
+        "admin",
+        "staff",
+        "owner"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "biological_sex",
+      "values": [
+        "male",
+        "female"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "soa_status",
+      "values": [
+        "draft",
+        "final"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "verified_by_higher_authority",
+      "values": [
+        "SHERYL L. RONAS"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "medical_result_form_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "soa_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "template_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "result_data",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "performed_by_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "validated_by_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "verified_by",
+      "type": "verified_by_higher_authority",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "updated_by_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form_template",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "medical_result_form_template_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form_template",
+      "name": "form_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form_template",
+      "name": "form_details",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form_template",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "patient_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "first_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "middle_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "last_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "suffix",
+      "type": "varchar(7)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "birthday",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "sex",
+      "type": "biological_sex",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "age",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "phone_number",
+      "type": "varchar(13)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "house_number",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "street",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "village",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "barangay",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "municipality",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "city",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "province",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "patient_test_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "soa_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "test_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "price",
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "person_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "username",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "email_address",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "password_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "role",
+      "type": "access_role",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "license_no",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "position",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "statement_of_account_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "patient_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "category",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "age",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "date_of_soa",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "status",
+      "type": "soa_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'draft'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "test",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "test_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "test",
+      "name": "medical_result_form_template_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "test",
+      "name": "test_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "test",
+      "name": "department",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "test",
+      "name": "price",
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "idx_patient_name",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "lower(last_name) text_pattern_ops",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "lower(first_name) text_pattern_ops",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "idx_dos_category",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "date_of_soa",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "category",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "fk_soa",
+      "nameExplicit": true,
+      "columns": [
+        "soa_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "statement_of_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "fk_template",
+      "nameExplicit": true,
+      "columns": [
+        "template_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "medical_result_form_template",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "fk_performed_by_person",
+      "nameExplicit": true,
+      "columns": [
+        "performed_by_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "person",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "fk_validated_by_person",
+      "nameExplicit": true,
+      "columns": [
+        "validated_by_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "person",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "fk_updated_by_person",
+      "nameExplicit": true,
+      "columns": [
+        "updated_by_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "person",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "fk_soa",
+      "nameExplicit": true,
+      "columns": [
+        "soa_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "statement_of_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "fk_test",
+      "nameExplicit": true,
+      "columns": [
+        "test_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "test",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "fk_patient",
+      "nameExplicit": true,
+      "columns": [
+        "patient_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "patient",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "test",
+      "name": "fk_medical_template",
+      "nameExplicit": true,
+      "columns": [
+        "medical_result_form_template_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "medical_result_form_template",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "medical_result_form_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form_template",
+      "name": "medical_result_form_template_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "patient_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "patient_test_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "person_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "statement_of_account",
+      "name": "statement_of_account_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "test",
+      "name": "test_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "medical_result_form",
+      "name": "unique_soa_template",
+      "nameExplicit": true,
+      "columns": [
+        "soa_id",
+        "template_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "patient_test",
+      "name": "unique_soa_test",
+      "nameExplicit": true,
+      "columns": [
+        "soa_id",
+        "test_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "person_email_address_key",
+      "nameExplicit": false,
+      "columns": [
+        "email_address"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "patient_first_name_check",
+      "value": "btrim(\"first_name\") != ''",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "patient",
+      "name": "patient_last_name_check",
+      "value": "btrim(\"last_name\") != ''",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "person_username_check",
+      "value": "btrim(\"username\") != ''",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "person",
+      "name": "person_email_address_check",
+      "value": "email_address ~* '^\\S+@\\S+\\.\\S+$'",
+      "entityType": "checks"
+    }
+  ]
+}
