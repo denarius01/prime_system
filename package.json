@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:seed": "pnpm dlx tsx --env-file=.env.local src/lib/db/seed.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
@@ -26,6 +27,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@12.21.0"

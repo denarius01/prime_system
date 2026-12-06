@@ -52,10 +52,7 @@ export const patient = pgTable(
     province: text("province"),
   },
   (table) => [
-    check(
-      "patient_first_name_check",
-      sql`btrim(${table.firstName}) != ''`,
-    ),
+    check("patient_first_name_check", sql`btrim(${table.firstName}) != ''`),
     check("patient_last_name_check", sql`btrim(${table.lastName}) != ''`),
     index("idx_patient_name").on(
       sql`lower(last_name) text_pattern_ops`,
