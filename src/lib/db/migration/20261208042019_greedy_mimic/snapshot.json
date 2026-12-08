@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "192df852-a257-4d14-b80c-ff2e1f2143e7",
+  "prevIds": [
+    "15a3d6b5-3ff3-429a-8ef9-462cd0376a35"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "person",
+        "is_active"
+      ],
+      "writes": [
+        "s|colprop|public.person.is_active.default"
+      ],
+      "reads": [
+        "n|tbl|public.person",
+        "n|sch|public",
+        "n|col|public.person.is_active"
+      ],
+      "sqlHash": "7d6159fc619b0fcb"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"person\",\"is_active\"]",
+      "set": {
+        "default": "true"
+      }
+    }
+  ]
+}

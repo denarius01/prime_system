@@ -29,6 +29,13 @@ export const verifiedByHigherAuthorityEnum = pgEnum(
   ["SHERYL L. RONAS"],
 );
 
+export const sourceOfPatient = pgTable("source_of_patient", {
+  id: bigint("id", { mode: "number" })
+    .generatedAlwaysAsIdentity()
+    .primaryKey(),
+  source_link: text("source").notNull(),
+})
+
 export const patient = pgTable(
   "patient",
   {
@@ -73,7 +80,7 @@ export const person = pgTable(
     role: accessRoleEnum("role").notNull(),
     licenseNo: text("license_no"),
     position: text("position"),
-    isActive: boolean("is_active"),
+    isActive: boolean("is_active").default(true),
   },
   (table) => [
     check("person_username_check", sql`btrim(${table.username}) != ''`),
