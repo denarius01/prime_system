@@ -42,3 +42,10 @@ next-env.d.ts
 
 #qoder
 .qoder
+
+#misc
+/docs/*
+!/docs/specs/
+
+.tmp-pylibs
+.tmp-scan
